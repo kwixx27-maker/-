@@ -1,0 +1,115 @@
+/* ---------------------------------------------------- */
+/* --- 1. การตั้งค่าฟอนต์หลัก: Montserrat (ทันสมัย) --- */
+/* ---------------------------------------------------- */
+body {
+    /* ใช้ Montserrat เป็นฟอนต์หลักสำหรับการอ่านทั่วไป */
+    font-family: 'Montserrat', sans-serif; 
+    
+    background-color: #F8F0F3; /* สีพื้นหลังชมพูอ่อนมาก/เกือบขาว */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 12px;
+    /* เปลี่ยนเงาให้ดูนุ่มนวลและหรูหราขึ้น */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); 
+    max-width: 90%;
+    width: 400px;
+}
+
+/* ------------------------------------------------------------------- */
+/* --- 2. การตั้งค่าฟอนต์หัวข้อ: Playfair Display (หรูหรา สง่างาม) --- */
+/* ------------------------------------------------------------------- */
+h1 {
+    /* ใช้ Playfair Display สำหรับชื่อเรื่องวันเกิด */
+    font-family: 'Playfair Display', serif; 
+    
+    color: #880E4F; /* สีม่วงแดงเข้ม/ไวน์ เพื่อความหรูหรา */
+    font-size: 3.2em; 
+    margin-bottom: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+/* ------------------------------------------------ */
+/* --- 3. การตกแต่งรูปภาพและข้อความทั่วไป --- */
+/* ------------------------------------------------ */
+.birthday-photo {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%; /* รูปวงกลม */
+    border: 6px solid #FFCDD2; /* กรอบสีชมพูอ่อน */
+    margin-bottom: 30px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.birthday-photo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.7); /* เงารอบรูปให้ดูมีมิติ */
+}
+
+#message {
+    color: #4A4A4A;
+    font-size: 1.1em;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+/* --------------------------------------- */
+/* --- 4. การตกแต่งปุ่ม (Button) --- */
+/* --------------------------------------- */
+#surprise-button {
+    background-color: #D81B60; /* สีแดงอมชมพูเข้ม */
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 4px #AD1457; /* เงาให้ดูนูน */
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#surprise-button:hover {
+    background-color: #AD1457; /* สีเข้มขึ้นเมื่อชี้ */
+    transform: translateY(1px); /* ขยับเล็กน้อยเมื่อกด */
+    box-shadow: 0 3px #880E4F;
+}
+
+#surprise-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px #880E4F;
+}
+/* ------------------------------------------------ */
+/* --- 5. CSS Animation สำหรับการเปลี่ยนรูปภาพ --- */
+/* ------------------------------------------------ */
+
+/* กำหนด Keyframes สำหรับ Animation ชื่อ 'fadeIn' */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; /* เริ่มต้นจากความโปร่งใส (มองไม่เห็น) */
+        transform: scale(0.95); /* รูปภาพจะเล็กกว่าปกติเล็กน้อย */
+    }
+    to { 
+        opacity: 1; /* จบที่ความทึบแสง (มองเห็นได้เต็มที่) */
+        transform: scale(1); /* ขนาดปกติ */
+    }
+}
+
+/* Class ที่จะเรียกใช้ Animation เมื่อมีการเปลี่ยนรูป */
+/* คลาสนี้จะถูกเพิ่ม/ลบโดย JavaScript ทุกครั้งที่มีการคลิก */
+.birthday-photo.fade-in {
+    /* เรียกใช้ animation ชื่อ fadeIn, ความเร็ว 0.5 วินาที, ลักษณะ ease-out, และคงสถานะสุดท้ายไว้ */
+    animation: fadeIn 0.5s ease-out forwards; 
+}
